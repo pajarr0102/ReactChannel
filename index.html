@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ReactFREEjar — Free WhatsApp Channel Reaction Sender. Send reactions to your WhatsApp channel for free. Created by Pajar." />
+  <meta property="og:title" content="ReactFREEjar" />
+  <meta property="og:description" content="Free WhatsApp Channel Reaction Sender by Pajar" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ReactFREEjar" />
+  <meta name="twitter:description" content="Free WhatsApp Channel Reaction Sender by Pajar" />
+  <title>ReactFREEjar — Free WhatsApp Channel Reaction Sender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════
+       BACKGROUND — Multi-layer gradient + floating blurs
+  ══════════════════════════════════════════════════ -->
+  <div class="bg-root" aria-hidden="true">
+    <div class="bg-gradient"></div>
+    <div class="bg-circle bg-circle--1"></div>
+    <div class="bg-circle bg-circle--2"></div>
+    <div class="bg-circle bg-circle--3"></div>
+    <div class="bg-circle bg-circle--4"></div>
+    <div class="bg-circle bg-circle--5"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       TOAST CONTAINER — Right-top notifications
+  ══════════════════════════════════════════════════ -->
+  <div id="toast-container" role="region" aria-live="polite" aria-label="Notifikasi"></div>
+
+  <!-- ══════════════════════════════════════════════════
+       DAILY LIMIT OVERLAY — Fullscreen, non-dismissible
+  ══════════════════════════════════════════════════ -->
+  <div id="limit-overlay" class="limit-overlay" hidden aria-modal="true" role="alertdialog" aria-labelledby="limit-title" aria-describedby="limit-desc">
+    <div class="limit-card glass">
+      <div class="limit-icon-wrap" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="2" opacity="0.25"/>
+          <circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="2" stroke-dasharray="126" stroke-dashoffset="0" opacity="0.6"/>
+          <path d="M22 14v10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="29" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <h2 id="limit-title" class="limit-title">Limit Harian Habis</h2>
+      <p id="limit-desc" class="limit-desc">
+        Kamu sudah menggunakan <strong>10/10</strong> request hari ini.<br/>
+        Silakan kembali besok.
+      </p>
+      <div class="limit-badge">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M7 4v3.5L9.5 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        Kembali esok hari
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       MAIN WRAPPER
+  ══════════════════════════════════════════════════ -->
+  <div class="wrapper">
+
+    <!-- ──────────────────────────────────────────────
+         HEADER
+    ────────────────────────────────────────────── -->
+    <header class="header reveal" style="--i:0">
+      <div class="header-inner glass">
+        <div class="header-logo-row">
+          <!-- Logo icon -->
+          <div class="logo-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect width="36" height="36" rx="12" fill="url(#lg1)"/>
+              <path d="M10 26c3.5-7.5 12.5-7.5 16 0" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="13.5" cy="15" r="2.8" fill="white" opacity="0.95"/>
+              <circle cx="22.5" cy="15" r="2.8" fill="white" opacity="0.95"/>
+              <circle cx="10" cy="26" r="1.8" fill="white" opacity="0.7"/>
+              <circle cx="26" cy="26" r="1.8" fill="white" opacity="0.7"/>
+              <defs>
+                <linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#25D366"/>
+                  <stop offset="1" stop-color="#075E54"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="header-text">
+            <h1 class="site-title">ReactFREEjar</h1>
+            <p class="site-tagline">Free React Channel WhatsApp Guiss.</p>
+          </div>
+        </div>
+        <p class="creator-credit">Created by <span class="creator-name">Pajar</span></p>
+        <div class="tier-badge">
+          <span class="badge-pulse" aria-hidden="true"></span>
+          Free Tier &bull; 5 Requests/Day
+        </div>
+      </div>
+    </header>
+
+    <!-- ──────────────────────────────────────────────
+         MAIN CONTENT
+    ────────────────────────────────────────────── -->
+    <main id="main-content">
+
+      <!-- MAIN FORM CARD -->
+      <section class="card glass reveal" style="--i:1" aria-label="Kirim Reaksi">
+
+        <div class="card-header">
+          <div class="section-chip">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 1l1.35 4.16H13L9.47 7.73l1.35 4.16L7 9.46l-3.82 2.43 1.35-4.16L1 5.16h4.65z" fill="currentColor"/>
+            </svg>
+            Send Reaction
+          </div>
+          <div class="limit-display" id="limit-display" aria-live="polite" aria-label="Sisa limit harian">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+              <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M6.5 4v3L8.5 8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            Sisa Limit: <strong id="limit-text">10/10</strong>
+          </div>
+        </div>
+
+        <!-- Input: WhatsApp URL -->
+        <div class="field">
+          <label class="field-label" for="wa-url">URL WhatsApp Channel</label>
+          <div class="input-wrap">
+            <span class="input-prefix" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
+                <path d="M8.5 1C4.358 1 1 4.358 1 8.5s3.358 7.5 7.5 7.5c1.257 0 2.441-.31 3.474-.857L15 16l-.553-3.097A7.46 7.46 0 0 0 16 8.5C16 4.358 12.642 1 8.5 1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M5.5 9c.625.313 2.188.938 3.75 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="6" cy="7" r="1" fill="currentColor"/>
+                <circle cx="11" cy="7" r="1" fill="currentColor"/>
+              </svg>
+            </span>
+            <input
+              type="url"
+              id="wa-url"
+              class="input"
+              placeholder="https://whatsapp.com/channel/..."
+              autocomplete="off"
+              spellcheck="false"
+              inputmode="url"
+              aria-describedby="wa-url-hint"
+            />
+          </div>
+          <span id="wa-url-hint" class="field-hint">Masukkin URL Teks Channel lu pedo</span>
+        </div>
+
+        <!-- Input: Emoji Reaction -->
+        <div class="field">
+          <label class="field-label" for="emoji-input">Emoji Reaction</label>
+          <div class="input-wrap">
+            <span class="input-prefix emoji-prefix" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 17 17" fill="none">
+                <circle cx="8.5" cy="8.5" r="7" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M5.5 10c.5.9 1.5 1.5 3 1.5s2.5-.6 3-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="6" cy="7" r="1" fill="currentColor"/>
+                <circle cx="11" cy="7" r="1" fill="currentColor"/>
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="emoji-input"
+              class="input"
+              placeholder="🙄"
+              maxlength="8"
+              autocomplete="off"
+              aria-describedby="emoji-hint"
+            />
+          </div>
+          <span id="emoji-hint" class="field-hint">Masukkin emoji buat reaksi (contoh: 🗿,🤮,❤️)</span>
+        </div>
+
+        <!-- Send Button -->
+        <button id="send-btn" type="button" class="btn-send" aria-label="Kirim Reaksi">
+          <span class="btn-default-state">
+            <svg width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true">
+              <path d="M2 9.5L17 2l-7 15v-7.5H2z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+            Send Reaction
+          </span>
+          <span class="btn-loading-state" hidden aria-hidden="true">
+            <span class="spinner"></span>
+            Mengirim...
+          </span>
+          <span class="btn-ripple-el" aria-hidden="true"></span>
+        </button>
+
+      </section>
+
+      <!-- RESULT CARD — shown after successful API call -->
+      <section id="result-section" class="card glass result-card" hidden aria-label="Hasil API">
+        <div class="result-header">
+          <div class="result-status-badge success" id="result-status-badge">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8l4 4 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="result-status-text">Success</span>
+          </div>
+          <div class="section-chip">API Response</div>
+        </div>
+        <div class="result-grid" id="result-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- DEVELOPER INFO CARD -->
+      <section class="card glass reveal" style="--i:2" aria-label="Informasi Developer">
+        <div class="section-chip">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 5l4.5 4.5L2 14M7 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Developer Information
+        </div>
+        <dl class="dev-list">
+          <div class="dev-row">
+            <dt class="dev-key">Developer</dt>
+            <dd class="dev-val">Pajar</dd>
+          </div>
+          <div class="dev-row">
+            <dt class="dev-key">GitHub</dt>
+            <dd class="dev-val">
+              <a href="https://github.com/fajaarr1002-create" target="_blank" rel="noopener noreferrer" class="text-link">
+                fajaarr1002-create
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+                  <path d="M1.5 9.5l7-7M3 2.5h5.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </dd>
+          </div>
+          <div class="dev-row">
+            <dt class="dev-key">Official Channel</dt>
+            <dd class="dev-val">
+              <a href="https://whatsapp.com/channel/0029VbCid9I7YSd8cxPB8g0u" target="_blank" rel="noopener noreferrer" class="text-link">
+                WhatsApp Channel
+                <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+                  <path d="M1.5 9.5l7-7M3 2.5h5.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </dd>
+          </div>
+        </dl>
+        <div class="dev-btn-row">
+          <a href="https://github.com/fajaarr1002-create" target="_blank" rel="noopener noreferrer" class="btn-outline">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M8.5 1C4.358 1 1 4.7 1 9.003c0 3.536 2.215 6.533 5.288 7.588.387.071.529-.173.529-.384 0-.19-.007-.693-.01-1.36-2.151.481-2.605-1.064-2.605-1.064-.352-.919-.86-1.164-.86-1.164-.703-.492.053-.482.053-.482.777.056 1.185.82 1.185.82.69 1.21 1.81.86 2.252.658.07-.512.27-.861.491-1.059-1.718-.2-3.524-.88-3.524-3.918 0-.866.3-1.574.79-2.128-.08-.2-.342-1.006.075-2.097 0 0 .644-.212 2.11.809A7.14 7.14 0 0 1 8.5 5.203c.653.003 1.31.091 1.923.267 1.466-1.021 2.108-.81 2.108-.81.418 1.092.156 1.898.077 2.097.492.554.789 1.262.789 2.128 0 3.046-1.809 3.716-3.532 3.912.278.246.525.731.525 1.472 0 1.063-.01 1.921-.01 2.18 0 .213.14.459.532.381A8.245 8.245 0 0 0 16 9.003C16 4.7 12.642 1 8.5 1z" fill="currentColor"/>
+            </svg>
+            Open GitHub
+          </a>
+          <a href="https://whatsapp.com/channel/0029VbCid9I7YSd8cxPB8g0u" target="_blank" rel="noopener noreferrer" class="btn-outline btn-outline--green">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true">
+              <path d="M8.5 1C4.358 1 1 4.358 1 8.5s3.358 7.5 7.5 7.5c1.257 0 2.441-.31 3.474-.857L15 16l-.553-3.097A7.46 7.46 0 0 0 16 8.5C16 4.358 12.642 1 8.5 1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M5.5 9c.625.313 2.188.938 3.75 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Open Channel
+          </a>
+        </div>
+      </section>
+
+      <!-- COMMUNITY SECTION -->
+      <section class="card glass reveal" style="--i:3" aria-label="Support dan Komunitas">
+        <div class="section-chip">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M7 1l6 3v4c0 3.5-6 6-6 6S1 11.5 1 8V4l6-3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          Support &amp; Community
+        </div>
+        <div class="community-grid">
+          <a href="https://whatsapp.com/channel/0029VbCid9I7YSd8cxPB8g0u" target="_blank" rel="noopener noreferrer" class="community-item glass-light">
+            <div class="community-icon ci--wa" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M11 2C6.029 2 2 6.029 2 11c0 1.697.445 3.287 1.222 4.663L2 20l4.437-1.2A9.012 9.012 0 0 0 11 20c4.971 0 9-4.029 9-9s-4.029-9-9-9z" fill="white"/>
+                <path d="M7 11c.667.333 2.333 1 4.667 0" stroke="#25D366" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="8" cy="9" r="1.1" fill="#25D366"/>
+                <circle cx="13" cy="9" r="1.1" fill="#25D366"/>
+              </svg>
+            </div>
+            <div class="community-text">
+              <p class="community-title">Join Official WhatsApp Channel</p>
+              <p class="community-url">whatsapp.com/channel/0029Vb...</p>
+            </div>
+            <svg class="community-arrow" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+              <path d="M3.5 7.5h8M8.5 4.5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="https://github.com/fajaarr1002-create" target="_blank" rel="noopener noreferrer" class="community-item glass-light">
+            <div class="community-icon ci--gh" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M11 2C6.477 2 2 6.7 2 12.253c0 4.557 2.865 8.44 6.839 9.81.5.093.683-.224.683-.496 0-.244-.009-.895-.013-1.757-2.782.62-3.368-1.375-3.368-1.375-.455-1.189-1.11-1.505-1.11-1.505-.908-.638.069-.625.069-.625 1.004.073 1.532 1.059 1.532 1.059.891 1.564 2.34 1.112 2.91.85.09-.662.349-1.112.635-1.368-2.22-.258-4.555-1.138-4.555-5.064 0-1.118.387-2.034 1.021-2.75-.103-.259-.443-1.3.097-2.71 0 0 .833-.274 2.728 1.045A9.213 9.213 0 0 1 11 7.71c.845.004 1.692.117 2.485.344 1.892-1.319 2.724-1.045 2.724-1.045.542 1.41.201 2.451.1 2.71.636.716 1.02 1.632 1.02 2.75 0 3.936-2.337 4.803-4.563 5.055.359.318.679.944.679 1.902 0 1.374-.012 2.483-.012 2.82 0 .275.18.594.688.493A10.317 10.317 0 0 0 20 12.253C20 6.7 15.523 2 11 2z" fill="white"/>
+              </svg>
+            </div>
+            <div class="community-text">
+              <p class="community-title">Visit GitHub Repository</p>
+              <p class="community-url">github.com/fajaarr1002-create</p>
+            </div>
+            <svg class="community-arrow" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+              <path d="M3.5 7.5h8M8.5 4.5l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+    </main><!-- /main -->
+
+    <!-- ──────────────────────────────────────────────
+         FOOTER
+    ────────────────────────────────────────────── -->
+    <footer class="footer reveal" style="--i:4">
+      <div class="footer-inner glass">
+        <p class="footer-brand">ReactFREEjar &copy; 2026</p>
+        <p class="footer-dev">Developed by <strong>Pajar</strong></p>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="https://github.com/fajaarr1002-create" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="GitHub Repository">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M9 1C4.582 1 1 4.7 1 9.253c0 3.655 2.292 6.752 5.471 7.847.4.074.547-.179.547-.397 0-.196-.007-.716-.011-1.406-2.226.497-2.695-1.1-2.695-1.1-.364-.951-.888-1.204-.888-1.204-.726-.51.055-.5.055-.5.803.058 1.225.847 1.225.847.714 1.252 1.872.89 2.328.68.072-.53.279-.89.508-1.094-1.776-.207-3.644-.91-3.644-4.051 0-.895.31-1.627.817-2.2-.082-.207-.354-1.04.078-2.168 0 0 .666-.219 2.182.836A7.37 7.37 0 0 1 9 5.368c.675.003 1.353.094 1.988.275 1.515-1.055 2.18-.836 2.18-.836.434 1.128.161 1.961.08 2.168.51.573.816 1.305.816 2.2 0 3.15-1.87 3.842-3.653 4.044.287.254.543.755.543 1.522 0 1.099-.01 1.986-.01 2.256 0 .22.144.475.55.394A8.254 8.254 0 0 0 17 9.253C17 4.7 13.418 1 9 1z" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="https://whatsapp.com/channel/0029VbCid9I7YSd8cxPB8g0u" target="_blank" rel="noopener noreferrer" class="footer-icon-link footer-icon-link--wa" aria-label="Official WhatsApp Channel">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M9 1C4.582 1 1 4.582 1 9s3.582 8 8 8c1.338 0 2.6-.33 3.703-.912L16 17.5l-.588-3.297A7.96 7.96 0 0 0 17 9c0-4.418-3.582-8-8-8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M6 9.5c.667.333 2.333 1 4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+  </div><!-- /wrapper -->
+
+  <script src="/script.js"></script>
+</body>
+</html>
